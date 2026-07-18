@@ -19,6 +19,10 @@ public:
 
     virtual void begin() override;
     void beginFastTxOnly();
+    // Skip the ACK+RESET init profile in begin(); start at NOACK+RESET.
+    // For boards where the ACK handshake never succeeds (no reliable
+    // player-TX line), this avoids ~2s of failed ACK attempts at boot.
+    void setSkipAckInit(bool skip) { skipAckInit = skip; }
     virtual void playSound(int track, unsigned long durationMs, const char* trackName);
     virtual void playTrack(int track, unsigned long durationMs, const char* trackName);
     virtual void stop() override;
@@ -62,4 +66,5 @@ private:
 
     DFRobotDFPlayerMini myDFPlayer;
     uint8_t lastSetPlayerVolume = 255; // Invalid value to force first update
+    bool skipAckInit = false;
 };

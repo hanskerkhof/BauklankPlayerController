@@ -105,8 +105,12 @@ void DFRobotPlayerController::begin() {
     { false, false, 2, "NOACK+NORESET" },
   };
 
-  const BeginProfile* beginProfiles = hasRx ? bidirectionalProfiles : txOnlyProfiles;
-  const size_t beginProfileCount = hasRx
+  const bool useAckProfiles = hasRx && !skipAckInit;
+  if (hasRx && skipAckInit) {
+    Serial.println(F("[DFPlayer] ACK init skipped, starting at NOACK+RESET"));
+  }
+  const BeginProfile* beginProfiles = useAckProfiles ? bidirectionalProfiles : txOnlyProfiles;
+  const size_t beginProfileCount = useAckProfiles
     ? (sizeof(bidirectionalProfiles) / sizeof(bidirectionalProfiles[0]))
     : (sizeof(txOnlyProfiles) / sizeof(txOnlyProfiles[0]));
   const BeginProfile* successfulProfile = nullptr;
@@ -186,8 +190,12 @@ void DFRobotPlayerController::begin() {
     { false, false, 2, "NOACK+NORESET" },
   };
 
-  const BeginProfile* beginProfiles = hasRx ? bidirectionalProfiles : txOnlyProfiles;
-  const size_t beginProfileCount = hasRx
+  const bool useAckProfiles = hasRx && !skipAckInit;
+  if (hasRx && skipAckInit) {
+    Serial.println(F("[DFPlayer] ACK init skipped, starting at NOACK+RESET"));
+  }
+  const BeginProfile* beginProfiles = useAckProfiles ? bidirectionalProfiles : txOnlyProfiles;
+  const size_t beginProfileCount = useAckProfiles
     ? (sizeof(bidirectionalProfiles) / sizeof(bidirectionalProfiles[0]))
     : (sizeof(txOnlyProfiles) / sizeof(txOnlyProfiles[0]));
   const BeginProfile* successfulProfile = nullptr;
