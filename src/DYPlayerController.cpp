@@ -56,6 +56,13 @@ void DYPlayerController::DYPlayerController::begin() {
     delay(slp);
 }
 
+void DYPlayerController::setPlayDevice(DY::Device device) {
+  playDevice = device;
+  Serial.printf("[WIRE:DY] setPlayingDevice(%s)\n", device == DY::Device::Flash ? "Flash" : "SD");
+  myDYPlayer.setPlayingDevice(device);
+  delay(30);
+}
+
 void DYPlayerController::playTrack(int track, unsigned long durationMs, const char* trackName) {
   // Create the path for the track
   char path[11];
@@ -185,11 +192,13 @@ void DYPlayerController::sendCommand(uint8_t type, uint16_t a, uint16_t /*b*/) {
       char path[12];                 // "/%05u.mp3" + NUL
       snprintf(path, sizeof(path), "/%05u.mp3", (unsigned)a);
 
-      Serial.print(F("[WIRE:DY] playSpecifiedDevicePath(SD, "));
+      Serial.print(F("[WIRE:DY] playSpecifiedDevicePath("));
+      Serial.print(playDevice == DY::Device::Flash ? F("Flash") : F("SD"));
+      Serial.print(F(", "));
       Serial.print(path);
       Serial.println(')');
 
-      myDYPlayer.playSpecifiedDevicePath(DY::Device::Sd, path);
+      myDYPlayer.playSpecifiedDevicePath(playDevice, path);
       break;
     }
 

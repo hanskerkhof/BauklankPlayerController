@@ -16,6 +16,10 @@ private:
 
     SoftwareSerial mySoftwareSerial;
 
+    // Storage the tracks are played from. SD is the default (DY-S5W and every existing plan); a module with
+    // onboard flash only (DY-SV8F) needs Flash, see setPlayDevice().
+    DY::Device playDevice = DY::Device::Sd;
+
 protected:
   // --- Base opcode bridge for DY player ---
   enum : uint8_t {
@@ -53,6 +57,8 @@ public:
     #endif
 
     void begin() override;
+    // Select where the tracks are played from and tell the module. Call it after begin(), e.g. from a plan's begin().
+    void setPlayDevice(DY::Device device);
     void playSound(int track, unsigned long durationMs, const char* trackName);
     void playTrack(int track, unsigned long durationMs, const char* trackName);
     void stop() override;
