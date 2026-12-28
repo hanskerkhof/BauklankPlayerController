@@ -148,6 +148,11 @@ public:
   virtual void setVolume(int volume);
   int getVolume();
 
+  // Mute keeps the hardware at 0 while setVolume(), fades and the volume knob keep
+  // updating the remembered volume, which comes back on unmute. Not persisted.
+  void setMuted(bool muted);
+  bool isMuted() const { return isOutputMuted; }
+
   virtual void fadeIn(int durationMs, int targetVolume, int playTrack, unsigned long trackDurationMs, const char* trackName);
   virtual void fadeOut(int durationMs, int targetVolume, bool stopSound);
   virtual void fadeTo(int durationMs,int targetVolume);
@@ -223,7 +228,8 @@ protected:
     unsigned long lastFadeTime = 0;
 
     // Volume-related variables
-    int currentVolume;
+    int currentVolume { 0 };
+    bool isOutputMuted { false };
     int targetVolume;
     int volumeStep;
 

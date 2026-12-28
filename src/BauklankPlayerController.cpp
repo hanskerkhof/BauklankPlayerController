@@ -97,8 +97,13 @@ void PlayerController::setVolume(int _volume) {
     DEBUG_PRINT(DebugLevel::VOLUME, "🔊 Setting volume to %d", _volume);
 
     currentVolume = constrain(_volume, MIN_VOLUME, MAX_VOLUME);
-    setPlayerVolume(currentVolume);
+    setPlayerVolume(isOutputMuted ? 0 : currentVolume);
     // displayPlayerStatusBox();
+}
+
+void PlayerController::setMuted(bool muted) {
+    isOutputMuted = muted;
+    setPlayerVolume(isOutputMuted ? 0 : currentVolume);
 }
 
 
