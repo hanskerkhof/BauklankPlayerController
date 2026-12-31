@@ -106,6 +106,11 @@ void PlayerController::setMuted(bool muted) {
     setPlayerVolume(isOutputMuted ? 0 : currentVolume);
 }
 
+void PlayerController::resendVolume() {
+    forgetSentVolume();
+    setPlayerVolume(isOutputMuted ? 0 : currentVolume);
+}
+
 
 /**
  * @brief Retrieves the current volume level of the player.

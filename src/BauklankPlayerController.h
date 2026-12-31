@@ -152,6 +152,8 @@ public:
   // updating the remembered volume, which comes back on unmute. Not persisted.
   void setMuted(bool muted);
   bool isMuted() const { return isOutputMuted; }
+  // Sends the volume that applies now once more, in case the player module missed it.
+  void resendVolume();
 
   virtual void fadeIn(int durationMs, int targetVolume, int playTrack, unsigned long trackDurationMs, const char* trackName);
   virtual void fadeOut(int durationMs, int targetVolume, bool stopSound);
@@ -218,6 +220,8 @@ protected:
 //    int lastPlayedTrack = -1;  // Add this line
 
     virtual void setPlayerVolume(uint8_t playerVolume) = 0;
+    // For controllers that skip an unchanged volume: forget what was sent, so the next one goes out.
+    virtual void forgetSentVolume() {}
 
     PlayerStatus playerStatus;
 //    PlayerStatus playerStatus = STATUS_STOPPED;  // Add this line

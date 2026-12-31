@@ -72,6 +72,7 @@ public:
 
 protected:
     void setPlayerVolume(uint8_t playerVolume) override;
+    void forgetSentVolume() override { _lastSetPlayerVolume = 255; }
 
     // --- Base opcode bridge for XY-V17B ---
     const char* cmdName(uint8_t type) const override {

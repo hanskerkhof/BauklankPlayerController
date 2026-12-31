@@ -107,6 +107,7 @@ protected:
   }
 
   void setPlayerVolume(uint8_t playerVolume) override;
+  void forgetSentVolume() override { lastSetPlayerVolume = -1; }
 
 private:
 //  void sendCommand(uint8_t, uint16_t, uint16_t) override {}

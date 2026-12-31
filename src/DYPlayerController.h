@@ -63,6 +63,7 @@ public:
     void playTrack(int track, unsigned long durationMs, const char* trackName);
     void stop() override;
     void setPlayerVolume(uint8_t playerVolume) override;
+    void forgetSentVolume() override { lastSetPlayerVolume = -1; }
     void enableLoop() override;
     void disableLoop() override;
     void setEqualizerPreset(EqualizerPreset preset) override;

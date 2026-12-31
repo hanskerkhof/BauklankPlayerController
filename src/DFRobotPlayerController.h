@@ -34,6 +34,7 @@ public:
 
 protected:
     virtual void setPlayerVolume(uint8_t playerVolume) override;
+    void forgetSentVolume() override { lastSetPlayerVolume = 255; }
 
   // --- Base opcode bridge for DFRobot player ---
   const char* cmdName(uint8_t type) const override {
